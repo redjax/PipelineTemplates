@@ -1,14 +1,14 @@
 ---
-####################################################
-# Merge a version bump PR in a Forgejo repository. #
-#                                                  #
-# Forgejo does not support automatic merging like  #
-# Github does.                                     #
-#                                                  #
-# Instead, you should call this workflow from a    #
-# consuming repo's pipeline to merge a PR that was #
-# opened by a pipeline in this repository.         #
-####################################################
+#####################################################
+# Merge a version bump PR in a Forgejo repository.  #
+#                                                   #
+# Forgejo does not schedule merges the way GitHub   #
+# auto-merge does, so this merges the PR directly   #
+# through the API.                                  #
+#                                                   #
+# Call it from a consuming repo's pipeline, with    #
+# the pr-number output of go-versioned-release.yml. #
+#####################################################
 
 name: Merge Version Bump PR
 
@@ -39,7 +39,7 @@ jobs:
     runs-on: forgejo-runner-base
 
     steps:
-      - name: Merge verified version bump PR
+      - name: Merge version bump PR
         shell: bash
         env:
           FJ_TOKEN: ${{ secrets.FJ_TOKEN }}
@@ -49,18 +49,55 @@ jobs:
         run: |
           set -Eeuo pipefail
 
-          echo "[INFO] Merging verified version bump PR #${PR_NUMBER}"
+          if [[ ! "${PR_NUMBER}" =~ ^[0-9]+$ ]]; then
+            echo "[ERROR] PR number must be numeric, got: '${PR_NUMBER}'"
+            exit 1
+          fi
 
-          curl \
-            --fail-with-body \
-            --silent \
-            --show-error \
-            --request POST \
-            --header "Authorization: token ${FJ_TOKEN}" \
-            --header "Accept: application/json" \
-            --header "Content-Type: application/json" \
-            --data '{
-              "Do": "squash",
-              "delete_branch_after_merge": true
-            }' \
-            "${API_URL}/repos/${REPOSITORY}/pulls/${PR_NUMBER}/merge"
+          API_URL="${API_URL%/}"
+          response="$(mktemp)"
+
+          echo "[INFO] Merging version bump PR #${PR_NUMBER}"
+
+          ## Forgejo works out whether a new PR is mergeable in the
+          #  background, so the first attempts can be refused. Retry a
+          #  few times, but fail at once on permission problems.
+          for attempt in 1 2 3 4 5 6; do
+            status="$(
+              curl \
+                --silent \
+                --show-error \
+                --output "${response}" \
+                --write-out '%{http_code}' \
+                --request POST \
+                --header "Authorization: token ${FJ_TOKEN}" \
+                --header "Accept: application/json" \
+                --header "Content-Type: application/json" \
+                --data '{"Do": "squash", "delete_branch_after_merge": true}' \
+                "${API_URL}/repos/${REPOSITORY}/pulls/${PR_NUMBER}/merge"
+            )"
+
+            case "${status}" in
+              200|204)
+                echo "[INFO] Merged PR #${PR_NUMBER}"
+                exit 0
+                ;;
+              401|403|404)
+                echo "[ERROR] HTTP ${status}: the token cannot merge PR #${PR_NUMBER}."
+                echo "        Check the token's permissions and the branch protection rules."
+                cat "${response}"
+                echo
+                exit 1
+                ;;
+            esac
+
+            echo "[WARN] Attempt ${attempt} returned HTTP ${status}:"
+            cat "${response}"
+            echo
+
+
+            sleep 10
+          done
+
+          echo "[ERROR] Could not merge PR #${PR_NUMBER} after 6 attempts."
+          exit 1

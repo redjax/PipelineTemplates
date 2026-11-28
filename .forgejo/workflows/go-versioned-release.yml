@@ -9,6 +9,10 @@
 #                                                      #
 # Call from a consuming repository to build that       #
 # repository's app.                                    #
+#                                                      #
+# When a version bump PR is opened, its number is      #
+# returned as the pr-number output. The caller should  #
+# pass it to merge-version-bump.yml.                   #
 ########################################################
 
 name: Go Versioned Release
@@ -162,6 +166,11 @@ on:
       FJ_TOKEN:
         required: true
 
+    outputs:
+      pr-number:
+        description: "Version bump PR number. Empty when no bump PR was opened."
+        value: ${{ jobs.bump-version.outputs.pr-number }}
+
 jobs:
   classify:
     runs-on: forgejo-runner-base
@@ -294,6 +303,9 @@ jobs:
     needs: classify
     if: needs.classify.outputs.should_bump == 'true'
     runs-on: forgejo-runner-base
+
+    outputs:
+      pr-number: ${{ steps.pr.outputs.pr-number }}
 
     steps:
       - name: Checkout application repository

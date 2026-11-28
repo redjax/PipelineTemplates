@@ -66,6 +66,11 @@ fi
 git commit \
   -m "chore: bump version to ${VERSION}"
 
+## Fetch the bump branch if it already exists, so --force-with-lease has
+#  a remote-tracking ref to compare against. A re-run for the same
+#  version would otherwise be rejected as stale. A missing branch is fine.
+git fetch origin "${BRANCH}" 2>/dev/null || true
+
 ## Push the branch.
 echo "[INFO] Pushing branch: ${BRANCH}"
 
