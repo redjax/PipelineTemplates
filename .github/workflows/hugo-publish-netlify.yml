@@ -63,7 +63,7 @@ jobs:
           path: ./_published
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           # renovate: datasource=node-version depName=node versioning=node
           node-version: "26"
@@ -82,7 +82,7 @@ jobs:
           : "${NETLIFY_AUTH_TOKEN:?missing NETLIFY_AUTH_TOKEN}"
           : "${NETLIFY_SITE_ID:?missing NETLIFY_SITE_ID}"
 
-          npx --yes netlify-cli@27.20.1 deploy \
+          npx --yes netlify-cli@27.22.0 deploy \
             --site "${NETLIFY_SITE_ID}" \
             --dir "." \
             --prod \
