@@ -115,7 +115,7 @@ jobs:
       contents: read
       packages: write
 
-    uses: redjax/pipelinetemplates/.github/workflows/docker-build.yml@bfc4d6e381bc15eed79b06c0b9e6fe7713113d3b # main
+    uses: redjax/pipelinetemplates/.github/workflows/docker-build.yml@7f0da5412857c5b69805048f7d36d72021993320 # main
     with:
       context: ${{ inputs.context }}
       dockerfile: ${{ inputs.dockerfile }}

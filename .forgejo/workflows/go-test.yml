@@ -23,7 +23,7 @@ on:
         required: false
         type: string
         # renovate: datasource=golang-version depName=golang/go versioning=semver
-        default: "1.27.4"
+        default: "1.27.5"
       race:
         description: "Enable the race detector (needs cgo and a C compiler)."
         required: false

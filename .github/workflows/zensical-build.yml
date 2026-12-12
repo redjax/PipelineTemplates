@@ -9,14 +9,14 @@ on:
         required: false
         type: string
         # renovate: datasource=python-version depName=python versioning=pep440
-        default: "3.15.2"
+        default: "3.15.3"
 
       uv-version:
         description: "Optional UV version. Leave empty for the setup action default."
         required: false
         type: string
         # renovate: datasource=pypi depName=uv versioning=pep440
-        default: "0.13.12"
+        default: "0.13.13"
 
       working-directory:
         description: "Repository-relative directory in which Zensical runs."
@@ -186,7 +186,7 @@ jobs:
 
       - name: Build Zensical site
         id: zensical
-        uses: redjax/pipelinetemplates/.github/actions/zensical-build@bfc4d6e381bc15eed79b06c0b9e6fe7713113d3b # main
+        uses: redjax/pipelinetemplates/.github/actions/zensical-build@7f0da5412857c5b69805048f7d36d72021993320 # main
         with:
           python-version: ${{ inputs.python-version }}
           uv-version: ${{ inputs.uv-version }}

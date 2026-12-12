@@ -23,14 +23,14 @@ on:
         required: false
         type: string
         # renovate: datasource=python-version depName=python versioning=pep440
-        default: "3.15.2"
+        default: "3.15.3"
 
       uv-version:
         description: "UV version used for the Zensical build."
         required: false
         type: string
         # renovate: datasource=pypi depName=uv versioning=pep440
-        default: "0.13.12"
+        default: "0.13.13"
 
       working-directory:
         description: "Repository-relative directory from which Zensical runs."
@@ -229,7 +229,7 @@ on:
         required: false
         type: string
         # renovate: datasource=npm depName=wrangler versioning=npm
-        default: "4.171.0"
+        default: "4.172.1"
 
       branch-name:
         description: "Target branch used when branch publishing is selected."
