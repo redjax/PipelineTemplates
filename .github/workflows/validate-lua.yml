@@ -81,7 +81,7 @@ on:
         type: string
         required: false
         # renovate: datasource=github-releases depName=JohnnyMorganz/StyLua
-        default: "2.6.0"
+        default: "2.7.0"
 
       templates-ref:
         description: >-

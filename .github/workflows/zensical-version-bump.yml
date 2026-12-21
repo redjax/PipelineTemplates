@@ -82,7 +82,7 @@ on:
         required: false
         type: string
         # renovate: datasource=pypi depName=bump-my-version versioning=pep440
-        default: "1.8.7"
+        default: "1.8.8"
 
       runner-image:
         description: "GitHub-hosted runner image or self-hosted runner label."
@@ -235,7 +235,7 @@ jobs:
       - name: Create or update version-bump pull request
         id: create-pr
         if: ${{ steps.bump.outputs.bumped == 'true' && !inputs.dry-run }}
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
         with:
           token: ${{ secrets.release-bot-pat || github.token }}
           base: ${{ inputs.base-branch }}

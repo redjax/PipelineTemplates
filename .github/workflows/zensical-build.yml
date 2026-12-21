@@ -16,7 +16,7 @@ on:
         required: false
         type: string
         # renovate: datasource=pypi depName=uv versioning=pep440
-        default: "0.13.13"
+        default: "0.14.0"
 
       working-directory:
         description: "Repository-relative directory in which Zensical runs."
@@ -186,7 +186,7 @@ jobs:
 
       - name: Build Zensical site
         id: zensical
-        uses: redjax/pipelinetemplates/.github/actions/zensical-build@7f0da5412857c5b69805048f7d36d72021993320 # main
+        uses: redjax/pipelinetemplates/.github/actions/zensical-build@a2edb56bfd0f86eaa44c7e6537c17738506cf1c8 # main
         with:
           python-version: ${{ inputs.python-version }}
           uv-version: ${{ inputs.uv-version }}
