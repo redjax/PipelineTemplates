@@ -44,7 +44,7 @@ on:
         required: false
         type: string
         # renovate: datasource=nuget depName=PSScriptAnalyzer
-        default: "1.24.0"
+        default: "1.25.0"
 
       runner-image:
         description: GitHub-hosted runner image with pwsh available.
